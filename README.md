@@ -40,6 +40,9 @@ Siswa dapat mengganti suara melalui tombol 🔊 di pemutar. Video dimulai pada k
 - **Umpan balik cepat** dan **kebebasan untuk gagal** (percobaan ulang tanpa pengurangan poin). Petunjuk untuk jawaban keliru ditulis per soal pada isian `h` di `js/data.js`.
 - **Alur cerita** ekspedisi sebagai pembungkus pembelajaran.
 
+## Mode peninjau (untuk ahli materi/validator)
+Tambahkan `?peninjau` pada tautan media, misalnya `https://rutikoomar-minarziyan.github.io/media-pembelajaran/?peninjau`. Semua pos dan misi langsung terbuka tanpa harus dituntaskan berurutan, dan peninjau masuk tanpa mengisi nama dan kelas. Data peninjau disimpan terpisah dari profil, peringkat, dan Panel Guru peserta didik di perangkat yang sama. Tautan biasa tetap mengunci pos seperti semula.
+
 ## Fitur untuk guru (Panel Guru)
 Buka tautan **Panel Guru** di bagian bawah halaman (`#/guru`):
 1. Peserta didik menyalin **kode hasil** dari halaman *Hasil* dan mengirimkannya ke guru (atau mengunduh berkas `.json`).
