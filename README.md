@@ -28,11 +28,11 @@ Pemutar memilih suara dengan urutan berikut:
 Siswa dapat mengganti suara melalui tombol 🔊 di pemutar. Video dimulai pada kecepatan 1,25× (`KECEPATAN_AWAL` di `js/media-player.js`) dan dapat diubah melalui tombol kecepatan. Narasi dibacakan per kalimat dengan jeda dan irama yang bervariasi agar terdengar wajar. Cara membaca singkatan (misalnya AI dan HP) diatur di `lafal` pada `js/media.js` tanpa mengubah teks di layar.
 
 ## Elemen gamifikasi
-- **Poin** untuk setiap soal dan misi, serta **bonus revisi** di Pos 4.
+- **Poin** untuk setiap soal dan misi, serta **bonus revisi** di Pos 4. Poin misi diberikan satu kali saja, berapa kali pun tombol Periksa diketuk.
 - **Lencana** tiap pos + lencana tambahan (Langkah Mantap, Pantang Menyerah).
-- **Papan peringkat** (per perangkat dan per kelas melalui Panel Guru).
+- **Papan peringkat** (per perangkat dan per kelas melalui Panel Guru). Penulisan kelas diseragamkan otomatis: “X.2”, “x 2”, dan “10-2” menjadi “X-2”.
 - **Level/misi terkunci bertahap**: pos dan misi berikutnya terbuka setelah yang sebelumnya tuntas.
-- **Umpan balik cepat** dan **kebebasan untuk gagal** (percobaan ulang tanpa pengurangan poin).
+- **Umpan balik cepat** dan **kebebasan untuk gagal** (percobaan ulang tanpa pengurangan poin). Petunjuk untuk jawaban keliru ditulis per soal pada isian `h` di `js/data.js`.
 - **Alur cerita** ekspedisi sebagai pembungkus pembelajaran.
 
 ## Fitur untuk guru (Panel Guru)
