@@ -258,19 +258,40 @@
 
   const durasi = (narasi) => Math.max(6, Math.round((narasi.split(/\s+/).length / 2.3) * 10) / 10); // ±140 kata/menit
   const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-  const pecahKalimat = (t) => t.match(/[^.!?]+[.!?]*["”’]?\s*/g).map((x) => x.trim()).filter(Boolean);
+  const pecahKalimat = (t) => (t.match(/[^.!?]+[.!?]*["”’]?\s*/g) || []).map((x) => x.trim()).filter(Boolean);
+  // Teks yang diucapkan suara peramban: singkatan dieja, tanda petik dibuang.
+  function teksUcap(s) {
+    let t = s.ucap || s.narasi;
+    Object.entries(M.lafal || {}).forEach(([tulis, baca]) => {
+      const pola = tulis.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      t = t.replace(new RegExp(`(^|[^\\p{L}\\p{N}])${pola}(?![\\p{L}\\p{N}])`, "gu"), (_, awal) => awal + baca);
+    });
+    return t.replace(/[“”"]/g, "");
+  }
+  // Irama tiap kalimat dibuat sedikit berbeda agar tidak datar seperti mesin.
+  function irama(kalimat, i) {
+    const tanya = /\?$/.test(kalimat), seru = /!$/.test(kalimat);
+    const goyang = [0, 0.02, -0.02][i % 3];
+    return {
+      rate: 0.95 + goyang + (seru ? 0.03 : 0),
+      pitch: 1 + goyang + (tanya ? 0.06 : seru ? 0.04 : 0),
+      jeda: tanya ? 480 : seru ? 320 : 380
+    };
+  }
 
-  /* ---------- Narator: rekaman suara manusia atau suara peramban ---------- */
+  /* ---------- Narator: berkas rekaman atau suara peramban ---------- */
   function buatNarator(posId, adegan, onSiap) {
     const n = {
       mode: "tts",          // "rekaman" | "tts" | "mati"
-      rekamanAda: false,
+      rekamanAda: false,    // ada sedikitnya satu adegan yang memiliki rekaman
       suara: suaraTerpilih(),
       kecepatan: 1,
       aktif: false,         // sedang menarasikan adegan
       _token: 0, _k: 0, _kal: [], _ki: 0, _audio: []
     };
-    // Rekaman manusia: audio/<pos>/<nomor adegan>.mp3 (dimulai dari 1)
+    // Dalam mode "rekaman", adegan tanpa berkas dibacakan suara peramban.
+    const pakaiRekaman = (k) => n.mode === "rekaman" && !!adegan[k].durRekaman;
+    // Berkas rekaman: audio/<pos>/<nomor adegan>.mp3 (dimulai dari 1)
     let sisa = adegan.length, ok = 0;
     adegan.forEach((s, k) => {
       const au = new Audio();
@@ -278,11 +299,11 @@
       au.src = s.audio || `audio/${posId}/${k + 1}.mp3`;
       au.addEventListener("loadedmetadata", () => { s.durRekaman = au.duration; ok++; if (--sisa === 0) selesai(); }, { once: true });
       au.addEventListener("error", () => { if (--sisa === 0) selesai(); }, { once: true });
-      au.addEventListener("ended", () => { if (n.mode === "rekaman" && n._k === k) n.aktif = false; });
+      au.addEventListener("ended", () => { if (pakaiRekaman(k) && n._k === k) n.aktif = false; });
       n._audio[k] = au;
     });
     function selesai() {
-      n.rekamanAda = ok === adegan.length;
+      n.rekamanAda = ok > 0;
       if (n.rekamanAda) n.mode = "rekaman";
       else if (!n.suara) n.mode = "mati";
       onSiap(n);
@@ -303,14 +324,14 @@
       n._k = k;
       if (n.mode === "mati") return;
       n.aktif = true;
-      if (n.mode === "rekaman") {
+      if (pakaiRekaman(k)) {
         const a = n._audio[k];
         a.currentTime = 0;
         a.playbackRate = n.kecepatan;
         a.play().catch(() => { n.aktif = false; });
         return;
       }
-      n._kal = pecahKalimat(adegan[k].narasi);
+      n._kal = pecahKalimat(teksUcap(adegan[k]));
       n._ki = 0;
       ucap(n._token);
     };
@@ -320,30 +341,31 @@
       const u = new SpeechSynthesisUtterance(n._kal[n._ki]);
       u.voice = n.suara;
       u.lang = n.suara.lang;
-      u.rate = 0.95 * n.kecepatan; // sedikit lebih lambat agar terdengar wajar
-      u.pitch = 1;
+      const ir = irama(n._kal[n._ki], n._ki);
+      u.rate = ir.rate * n.kecepatan;
+      u.pitch = ir.pitch;
       u.onend = () => {
         if (token !== n._token) return;
         n._ki++;
         // jeda singkat antarkalimat seperti orang bercerita
-        setTimeout(() => ucap(token), 260 / n.kecepatan);
+        setTimeout(() => ucap(token), ir.jeda / n.kecepatan);
       };
       u.onerror = () => { if (token === n._token) n.aktif = false; };
       speechSynthesis.speak(u);
     }
     n.jeda = () => {
-      if (n.mode === "rekaman") { n._audio[n._k].pause(); return; }
+      if (pakaiRekaman(n._k)) { n._audio[n._k].pause(); return; }
       // pause() suara peramban tidak andal: hentikan dan ulangi kalimat saat dilanjutkan
       n._token++;
       if (adaTTS) speechSynthesis.cancel();
     };
     n.lanjut = () => {
       if (n.mode === "mati" || !n.aktif) return;
-      if (n.mode === "rekaman") { n._audio[n._k].play().catch(() => {}); return; }
+      if (pakaiRekaman(n._k)) { n._audio[n._k].play().catch(() => {}); return; }
       n._token++;
       ucap(n._token);
     };
-    n.durasiAdegan = (k) => (n.mode === "rekaman" && adegan[k].durRekaman ? adegan[k].durRekaman + 0.6 : adegan[k].dur);
+    n.durasiAdegan = (k) => (pakaiRekaman(k) ? adegan[k].durRekaman + 0.6 : adegan[k].dur);
     return n;
   }
 
@@ -418,7 +440,7 @@
       const sv = daftarSuara();
       const adaAlami = sv.some(suaraAlami);
       pn.innerHTML = `<p class="vd-ps-judul">Suara narator</p>
-        ${narator.rekamanAda ? `<button data-pilih="rekaman" class="${narator.mode === "rekaman" ? "pilih" : ""}">🎙️ Rekaman suara manusia <small>direkomendasikan</small></button>` : ""}
+        ${narator.rekamanAda ? `<button data-pilih="rekaman" class="${narator.mode === "rekaman" ? "pilih" : ""}">🎙️ Rekaman narator <small>direkomendasikan</small></button>` : ""}
         ${sv.map((v, i) => `<button data-pilih="v${i}" class="${narator.mode === "tts" && narator.suara === v ? "pilih" : ""}">🗣️ ${esc(v.name.replace(/\s*-\s*Indonesian.*$/i, ""))} ${suaraAlami(v) ? "<small>alami</small>" : ""}</button>`).join("")}
         <button data-pilih="mati" class="${narator.mode === "mati" ? "pilih" : ""}">🔇 Tanpa suara (teks saja)</button>
         ${!narator.rekamanAda && !adaAlami ? `<p class="vd-ps-saran">💡 Perangkat ini belum memiliki suara alami bahasa Indonesia. Buka media di <b>Microsoft Edge</b> atau <b>Chrome di Android</b> untuk suara yang lebih mirip manusia.</p>` : ""}`;

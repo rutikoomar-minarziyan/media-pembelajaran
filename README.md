@@ -21,11 +21,11 @@ Isi salindia dan video disusun berdasarkan analisis kebutuhan pada tesis: kesuli
 
 ### Suara narator
 Pemutar memilih suara dengan urutan berikut:
-1. **Rekaman suara manusia** — bila berkas `audio/<pos>/<nomor-adegan>.mp3` tersedia lengkap untuk satu pos (contoh `audio/pos1/1.mp3` … `audio/pos1/7.mp3`). Naskahnya ada di [`audio/NASKAH-NARASI.md`](audio/NASKAH-NARASI.md); buat ulang setelah menyunting narasi dengan `node tools/buat-naskah.js`.
+1. **Rekaman narator** — berkas `audio/<pos>/<nomor-adegan>.mp3` (contoh `audio/pos1/1.mp3` … `audio/pos1/7.mp3`). Rekaman boleh dilengkapi bertahap; adegan yang belum direkam dibacakan suara peramban. Naskahnya ada di [`audio/NASKAH-NARASI.md`](audio/NASKAH-NARASI.md); buat ulang setelah menyunting narasi dengan `node tools/buat-naskah.js`.
 2. **Suara alami (neural) perangkat** — misalnya “Microsoft Gadis/Ardi Online (Natural)” di Microsoft Edge atau suara Google di Chrome/Android.
 3. Suara bahasa Indonesia lain yang tersedia, atau teks saja.
 
-Siswa dapat mengganti suara melalui tombol 🔊 di pemutar. Narasi dibacakan per kalimat dengan jeda agar terdengar wajar.
+Siswa dapat mengganti suara melalui tombol 🔊 di pemutar. Narasi dibacakan per kalimat dengan jeda dan irama yang bervariasi agar terdengar wajar. Cara membaca singkatan (misalnya AI dan HP) diatur di `lafal` pada `js/media.js` tanpa mengubah teks di layar.
 
 ## Elemen gamifikasi
 - **Poin** untuk setiap soal dan misi, serta **bonus revisi** di Pos 4.
