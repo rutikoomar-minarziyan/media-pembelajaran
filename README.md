@@ -25,7 +25,7 @@ Pemutar memilih suara dengan urutan berikut:
 2. **Suara alami (neural) perangkat** — misalnya “Microsoft Gadis/Ardi Online (Natural)” di Microsoft Edge atau suara Google di Chrome/Android.
 3. Suara bahasa Indonesia lain yang tersedia, atau teks saja.
 
-Siswa dapat mengganti suara melalui tombol 🔊 di pemutar. Narasi dibacakan per kalimat dengan jeda dan irama yang bervariasi agar terdengar wajar. Cara membaca singkatan (misalnya AI dan HP) diatur di `lafal` pada `js/media.js` tanpa mengubah teks di layar.
+Siswa dapat mengganti suara melalui tombol 🔊 di pemutar. Video dimulai pada kecepatan 1,25× (`KECEPATAN_AWAL` di `js/media-player.js`) dan dapat diubah melalui tombol kecepatan. Narasi dibacakan per kalimat dengan jeda dan irama yang bervariasi agar terdengar wajar. Cara membaca singkatan (misalnya AI dan HP) diatur di `lafal` pada `js/media.js` tanpa mengubah teks di layar.
 
 ## Elemen gamifikasi
 - **Poin** untuk setiap soal dan misi, serta **bonus revisi** di Pos 4.

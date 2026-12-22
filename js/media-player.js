@@ -230,6 +230,8 @@
   /* =================== VIDEO INTERAKTIF =================== */
 
   /* ---------- Pemilihan suara: utamakan suara alami (neural) ---------- */
+  const KECEPATAN_AWAL = 1.25; // kecepatan video saat pertama dibuka
+  const teksCepat = (k) => String(k).replace(".", ",") + "×";
   const KUNCI_SUARA = "ekspedisi.suara";
   const adaTTS = "speechSynthesis" in window;
   function skorSuara(v) {
@@ -285,7 +287,7 @@
       mode: "tts",          // "rekaman" | "tts" | "mati"
       rekamanAda: false,    // ada sedikitnya satu adegan yang memiliki rekaman
       suara: suaraTerpilih(),
-      kecepatan: 1,
+      kecepatan: KECEPATAN_AWAL,
       aktif: false,         // sedang menarasikan adegan
       _token: 0, _k: 0, _kal: [], _ki: 0, _audio: []
     };
@@ -409,7 +411,7 @@
             <span class="vd-spasi"></span>
             <button class="pm-btn kecil aktif" data-cc aria-pressed="true" title="Teks narasi">CC</button>
             <button class="pm-btn kecil" data-suara title="Pilih suara narator">🔊 <span data-label-suara>…</span></button>
-            <button class="pm-btn kecil" data-cepat title="Kecepatan">1×</button>
+            <button class="pm-btn kecil" data-cepat title="Kecepatan">${teksCepat(KECEPATAN_AWAL)}</button>
             <button class="pm-btn kecil" data-fs title="Layar penuh" aria-label="Layar penuh">⛶</button>
           </div>
         </div>
@@ -628,7 +630,7 @@
     $("[data-suara]").addEventListener("click", panelSuara);
     $("[data-cepat]").addEventListener("click", (e) => {
       narator.kecepatan = narator.kecepatan === 1 ? 1.25 : narator.kecepatan === 1.25 ? 1.5 : narator.kecepatan === 1.5 ? 0.75 : 1;
-      e.currentTarget.textContent = narator.kecepatan + "×";
+      e.currentTarget.textContent = teksCepat(narator.kecepatan);
       if (main) { t = 0; narator.mulai(idx); }
     });
     $("[data-fs]").addEventListener("click", () => layarPenuh(o));
