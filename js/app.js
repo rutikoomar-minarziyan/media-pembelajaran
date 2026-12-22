@@ -6,8 +6,12 @@
 
   const D = window.EKSPEDISI || EKSPEDISI;
   const A = D.aturan;
-  const KUNCI = "ekspedisi.v1";
-  const KUNCI_GURU = "ekspedisi.guru.v1";
+  // Mode peninjau (tautan ?peninjau) untuk ahli materi/validator: semua pos dan misi terbuka.
+  // Datanya disimpan terpisah agar tidak tercampur dengan profil dan peringkat peserta didik.
+  const PENINJAU = new URLSearchParams(location.search).has("peninjau");
+  const RUANG = PENINJAU ? "ekspedisi.peninjau" : "ekspedisi";
+  const KUNCI = RUANG + ".v1";
+  const KUNCI_GURU = RUANG + ".guru.v1";
   const app = document.getElementById("app");
 
   /* ---------------- Penyimpanan ---------------- */
@@ -157,11 +161,13 @@
     return !!p && pos.misi.every((m) => p.selesai[m.id]);
   }
   function posTerbuka(pos, p) {
+    if (PENINJAU) return true;
     p = p || P();
     const i = D.pos.indexOf(pos);
     return i === 0 || posTuntas(D.pos[i - 1], p);
   }
   function misiTerbuka(pos, idx, p) {
+    if (PENINJAU) return true;
     p = p || P();
     return posTerbuka(pos, p) && (idx === 0 || !!p.selesai[pos.misi[idx - 1].id]);
   }
@@ -1282,8 +1288,8 @@
   /* ---------------- Halaman: Admin (reset peringkat) ---------------- */
   // Tidak ada password di kode. Guru membuat frasa sandi sendiri di perangkatnya;
   // yang disimpan di perangkat itu hanya hash PBKDF2 + salt (bukan sandinya).
-  const KUNCI_ADMIN = "ekspedisi.admin";
-  const KUNCI_SANDI = "ekspedisi.adminSandi";
+  const KUNCI_ADMIN = RUANG + ".admin";
+  const KUNCI_SANDI = RUANG + ".adminSandi";
   const MIN_SANDI = 8;
   function sha256(teks) {
     // Implementasi SHA-256 ringkas agar berjalan juga di luar konteks aman (http/file)
@@ -1813,7 +1819,24 @@
     });
   }
 
+  /* ---------------- Mode peninjau ---------------- */
+  function mulaiPeninjau() {
+    // Peninjau langsung masuk tanpa mengisi nama dan kelas
+    if (!Object.keys(store.profil).length) {
+      const p = profilBaru("Ahli Materi", "PENINJAU");
+      store.profil[p.id] = p;
+      store.aktif = p.id;
+      simpan();
+    }
+    const pita = document.createElement("div");
+    pita.className = "pita-peninjau";
+    pita.innerHTML = `<p><b>🔎 Mode peninjau.</b> Semua pos dan misi terbuka dan boleh dibuka tanpa berurutan.</p>
+      <p><a href="#/masuk">CP dan ATP</a> · <a href="#/materi">Materi</a> · <a href="#/rubrik">Rubrik</a></p>`;
+    $(".atas").after(pita);
+  }
+
   /* ---------------- Mulai ---------------- */
+  if (PENINJAU) mulaiPeninjau();
   window.addEventListener("hashchange", rute);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { const m = $(".modal-latar"); if (m) m.remove(); }
