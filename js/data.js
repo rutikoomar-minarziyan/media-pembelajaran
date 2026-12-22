@@ -195,6 +195,44 @@ const EKSPEDISI = {
       fokus: "Struktur teks (tesis, argumentasi, penegasan ulang) dan penyajian fakta atau data",
       cerita:
         "Rute sudah ditemukan! Kini kamu tiba di Jembatan Argumen. Jembatan ini hanya kokoh jika balok-baloknya tersusun berurutan: tesis di awal, argumentasi di tengah, dan penegasan ulang di akhir. Susunlah dengan cermat agar kamu bisa menyeberang.",
+      videoMateri: {
+        judul: "Kenapa pendapatmu susah dipercaya?",
+        ket: "Video ini membahas susunan teks eksposisi dan alasan sebuah pendapat perlu ditopang fakta. Setelah menonton, taklukkan tantangannya!",
+        karya: "Rutiko Omar Minarziyan",
+        durasi: "1,5 menit",
+        berkas: "video/argumen.mp4",
+        sampul: "video/argumen.jpg",
+        soal: [
+          {
+            t: "Menurut video, apa yang paling sering kurang dalam teks eksposisi yang ditulis murid?",
+            o: ["Pendapat", "Bukti", "Judul"],
+            k: 1,
+            u: "Tepat! Semua teks sudah memiliki pendapat, tetapi alasannya kebanyakan masih berupa opini dan pengalaman pribadi.",
+            h: "Semua teks yang diteliti sudah memiliki tesis. Begitu tesis muncul, apa yang langsung ditanyakan pembaca?"
+          },
+          {
+            t: "Manakah pernyataan yang paling meyakinkan?",
+            o: ["Remaja harus cukup tidur.", "Menurut saya, tidur itu penting sekali.", "Pakar menyarankan remaja tidur 8–10 jam sehari."],
+            k: 2,
+            u: "Benar! Pernyataan itu menyebutkan pakar dan angka yang jelas. Makin jelas faktanya, makin kuat pendapatnya.",
+            h: "Cari pernyataan yang memuat angka dan menyebutkan siapa yang menyarankannya."
+          },
+          {
+            t: "Dalam video, teks eksposisi diibaratkan sebuah meja. Bagian apa yang menjadi kakinya?",
+            o: ["Tesis", "Fakta", "Penegasan ulang"],
+            k: 1,
+            u: "Tepat! Tesis menjadi papannya, fakta menjadi kakinya, dan penegasan ulang mengencangkan bautnya.",
+            h: "Kaki membuat meja tetap berdiri. Apa yang membuat pendapat tidak mudah ambruk?"
+          },
+          {
+            t: "Apa yang sebaiknya tidak dimasukkan ke dalam penegasan ulang?",
+            o: ["Ide baru", "Pendapat yang ditekankan kembali", "Simpulan dari argumen"],
+            k: 0,
+            u: "Benar! Penegasan ulang menekankan kembali pendapatmu, bukan menambahkan ide baru.",
+            h: "Penegasan ulang adalah penutup. Hal apa yang justru membuka pembahasan lagi?"
+          }
+        ]
+      },
       materi: [
         {
           judul: "1. Tesis (pernyataan pendapat)",

@@ -122,10 +122,14 @@ main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 24px 16
 
 /* ---------- Kartu & grid ---------- */
 .kartu { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
-.video-pembuka { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; align-items: center; }
-.video-pembuka h2, .video-pembuka p { margin: 0 0 8px; }
-.video-pembuka video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
-@media (max-width: 720px) { .video-pembuka { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+.vm-baris { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; align-items: center; }
+.vm-teks h2, .vm-teks p { margin: 0 0 8px; }
+.video-materi video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
+.vm-tantangan { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.vm-tantangan summary { cursor: pointer; font-weight: 800; }
+.vm-tantangan summary small { color: var(--muted); font-weight: 600; margin-left: 4px; }
+.vm-soal { margin-top: 14px; }
+@media (max-width: 720px) { .vm-baris { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 .kartu-grid { display: grid; gap: 16px; margin-bottom: 18px; }
 .kartu-grid .kartu { margin: 0; }
 .kartu-grid.dua { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
