@@ -218,7 +218,7 @@
     window.scrollTo(0, 0);
     tandaiNav();
     perbaruiChip();
-    if (!P() && !["", "petunjuk", "guru", "materi", "rubrik", "admin"].includes(hal)) return halBeranda();
+    if (!P() && !["", "papan", "petunjuk", "guru", "materi", "rubrik", "admin"].includes(hal)) return halBeranda();
     switch (hal) {
       case "": return P() ? halPeta() : halBeranda();
       case "masuk": return halBeranda();

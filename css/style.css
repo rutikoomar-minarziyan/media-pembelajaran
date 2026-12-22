@@ -462,7 +462,7 @@ body.terkunci-gulir { overflow: hidden; }
   background: var(--surface); color: var(--ink); border-radius: 18px; overflow: hidden; outline: none;
   box-shadow: 0 20px 60px rgba(0,0,0,.45); position: relative; container-type: inline-size;
 }
-@media (max-width: 640px), (max-aspect-ratio: 1/1) { .pm-slide { aspect-ratio: auto; min-height: 62vh; width: 100%; } }
+@media (max-width: 640px), (max-aspect-ratio: 1/1) { .pm-slide { aspect-ratio: auto; min-height: 62vh; width: 100%; } .pm-slide > .sl-sampul { min-height: 62vh; } }
 .pm-slide.masuk-kanan { animation: geser-kanan .35s ease-out; }
 .pm-slide.masuk-kiri { animation: geser-kiri .35s ease-out; }
 @keyframes geser-kanan { from { opacity: 0; transform: translateX(40px); } }
