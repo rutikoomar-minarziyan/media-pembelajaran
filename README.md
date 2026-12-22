@@ -12,6 +12,9 @@ Peserta didik berperan sebagai penjelajah yang menempuh empat pos (level) secara
 | 3. Mengasah Bahasa | Penyuntingan | Kalimat efektif, konjungsi kausalitas, kata kerja mental, istilah teknis, buru kesalahan ejaan | Penyunting Andal 🔎 |
 | 4. Puncak Ekspedisi | Penulisan & revisi | Menulis teks eksposisi 3–4 paragraf, pemeriksaan otomatis, penilaian diri (rubrik), revisi | Penjelajah Ulung 🏔️ |
 
+## Video pembuka
+Video pengantar (±1,5 menit, karya Rutiko Omar Minarziyan) tampil di halaman awal dan di bagian atas halaman **Materi**, sebelum siswa memasuki Pos 1. Berkasnya `video/pembuka.mp4` (720p) dengan gambar sampul `video/pembuka.jpg`. Video baru diunduh saat siswa menekan tombol putar agar hemat kuota.
+
 ## Salindia dan video interaktif
 Setiap pos dilengkapi dua materi pendukung yang dibuka dari kartu di atas *Bekal materi* (juga di halaman **Materi**):
 - **Salindia** (8–12 salindia per pos): layar penuh, butir muncul bertahap, dan salindia **“Tebak dulu!”** yang meminta siswa menjawab sebelum melanjutkan sehingga tidak satu arah.
@@ -72,6 +75,7 @@ index.html        kerangka halaman
 css/style.css     tampilan (mode terang/gelap, ramah ponsel)
 js/media.js       isi salindia, narasi video, dan kuis video
 js/media-player.js pemutar salindia & video interaktif
+video/            video pembuka dan gambar sampulnya
 audio/            rekaman narasi (opsional) dan NASKAH-NARASI.md
 tools/buat-naskah.js  pembuat naskah narasi dari js/media.js
 js/data.js        SELURUH isi materi, soal, misi, lencana, rubrik, dan kamus pemeriksa

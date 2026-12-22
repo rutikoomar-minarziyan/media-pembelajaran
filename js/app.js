@@ -268,6 +268,23 @@
       </section>`;
   }
 
+  /* ---------- Video pembuka: pengantar sebelum Pos 1 ---------- */
+  function videoPembuka() {
+    return `
+      <section class="kartu video-pembuka" aria-labelledby="judul-video-pembuka">
+        <div class="vp-teks">
+          <p class="kicker">Tonton dulu · 1,5 menit</p>
+          <h2 id="judul-video-pembuka">Kenapa pendapatmu susah dipercaya?</h2>
+          <p>Kenali teks eksposisi sebelum berangkat ke Pos 1: tesis, argumen yang ditopang fakta, dan penegasan ulang.</p>
+          <p class="kecil redup">Karya Rutiko Omar Minarziyan</p>
+        </div>
+        <video controls playsinline preload="none" poster="video/pembuka.jpg" width="1280" height="720" aria-label="Video pembuka: belajar teks eksposisi">
+          <source src="video/pembuka.mp4" type="video/mp4">
+          Perambanmu tidak dapat memutar video. <a href="video/pembuka.mp4">Unduh videonya</a>.
+        </video>
+      </section>`;
+  }
+
   /* ---------------- Halaman: Beranda / masuk ---------------- */
   function halBeranda() {
     const daftar = Object.values(store.profil).sort((a, b) => b.diperbarui - a.diperbarui);
@@ -300,6 +317,7 @@
           <p class="kecil redup">Kemajuanmu tersimpan di peramban perangkat ini.</p>
         </div>
       </section>
+      ${videoPembuka()}
       ${infoPembelajaran()}
       <section class="kartu-grid tiga">
         <a class="kartu tautan" href="#/petunjuk"><h3>📘 Petunjuk penggunaan</h3><p>Cara bermain, aturan poin, dan lencana.</p></a>
@@ -1561,7 +1579,7 @@
         <section class="kartu">
           <h2>🚶 Langkah bermain</h2>
           <ol class="langkah">
-            <li>Masukkan nama dan kelas pada halaman awal.</li>
+            <li>Tonton <b>video pembuka</b> di halaman awal, lalu masukkan nama dan kelas.</li>
             <li>Buka <b>Peta</b>, lalu masuki pos yang aktif. Simak <b>Salindia</b> dan tonton <b>Video interaktif</b> (jawab kuis cepat saat video berhenti), lalu baca <b>Bekal materi</b>.</li>
             <li>Selesaikan setiap misi secara berurutan. Misi berikutnya terbuka setelah misi sebelumnya tuntas.</li>
             <li>Pos berikutnya terbuka setelah semua misi di pos sebelumnya tuntas.</li>
@@ -1613,6 +1631,7 @@
   function halMateri() {
     app.innerHTML = `
       <header class="judul-hal"><p class="kicker">Bekal materi</p><h1>Teks Eksposisi</h1></header>
+      ${videoPembuka()}
       ${D.pos.map((x) => `
         <section class="kartu">
           <p class="kicker">Pos ${x.nomor} · ${esc(x.tahap)}</p>
