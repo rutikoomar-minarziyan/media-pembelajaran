@@ -1211,9 +1211,11 @@
   }
 
   /* ---------------- Halaman: Admin (reset peringkat) ---------------- */
-  // Password tidak disimpan apa adanya, hanya sidik SHA-256-nya.
-  const HASH_ADMIN = "f357280df08bebf1ef4c4aeceae3d6ffcfee283cff4508af046465d75f1e4294";
+  // Tidak ada password di kode. Guru membuat frasa sandi sendiri di perangkatnya;
+  // yang disimpan di perangkat itu hanya hash PBKDF2 + salt (bukan sandinya).
   const KUNCI_ADMIN = "ekspedisi.admin";
+  const KUNCI_SANDI = "ekspedisi.adminSandi";
+  const MIN_SANDI = 8;
   function sha256(teks) {
     // Implementasi SHA-256 ringkas agar berjalan juga di luar konteks aman (http/file)
     const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
@@ -1242,6 +1244,39 @@
     }
     return h.map((v) => (v >>> 0).toString(16).padStart(8, "0")).join("");
   }
+  const hexDari = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const acakHex = (n) => { const a = new Uint8Array(n); crypto.getRandomValues(a); return hexDari(a); };
+  // PBKDF2-SHA256 bila peramban mendukung (https/localhost); bila tidak (mis. file://),
+  // memakai SHA-256 berulang dengan salt sebagai cadangan.
+  async function turunkan(sandi, salt, alg, iter) {
+    if (alg === "pbkdf2") {
+      const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(sandi), "PBKDF2", false, ["deriveBits"]);
+      const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(salt), iterations: iter }, k, 256);
+      return hexDari(bits);
+    }
+    let h = sha256(salt + ":" + sandi);
+    for (let i = 1; i < iter; i++) h = sha256(salt + h);
+    return h;
+  }
+  async function buatRekam(sandi) {
+    const bisaPbkdf2 = !!(window.crypto && crypto.subtle && crypto.subtle.importKey);
+    const alg = bisaPbkdf2 ? "pbkdf2" : "sha256x";
+    const iter = bisaPbkdf2 ? 210000 : 20000;
+    const salt = acakHex(16);
+    return { alg, iter, salt, hash: await turunkan(sandi, salt, alg, iter) };
+  }
+  async function cocokRekam(sandi, r) {
+    if (!r) return false;
+    try { return (await turunkan(sandi, r.salt, r.alg, r.iter)) === r.hash; } catch (e) { return false; }
+  }
+  const bacaSandi = () => { try { return JSON.parse(localStorage.getItem(KUNCI_SANDI) || "null"); } catch (e) { return null; } };
+  function tulisSandi(v) {
+    try { v ? localStorage.setItem(KUNCI_SANDI, JSON.stringify(v)) : localStorage.removeItem(KUNCI_SANDI); return true; }
+    catch (e) { return false; }
+  }
+  const buatKodePemulihan = () => acakHex(6).toUpperCase().match(/.{4}/g).join("-");
+  const rapikanKode = (k) => k.toUpperCase().replace(/[^0-9A-F]/g, "").replace(/(.{4})(?=.)/g, "$1-");
+
   const adminTerbuka = () => { try { return sessionStorage.getItem(KUNCI_ADMIN) === "1"; } catch (e) { return !!window.__adminSesi; } };
   function setAdmin(v) {
     window.__adminSesi = v;
@@ -1249,33 +1284,125 @@
   }
   let gagalAdmin = 0, kunciSampai = 0;
 
+  function formSandiBaru(judul, ket, onSimpan) {
+    app.innerHTML = `
+      <header class="judul-hal"><p class="kicker">Admin</p><h1>${judul}</h1>
+        <p class="redup">${ket}</p></header>
+      <section class="kartu admin-masuk">
+        <form id="form-sandi" autocomplete="off">
+          <label>Frasa sandi baru (minimal ${MIN_SANDI} karakter)<input type="password" name="s1" minlength="${MIN_SANDI}" required autofocus autocomplete="new-password"></label>
+          <label>Ulangi frasa sandi<input type="password" name="s2" minlength="${MIN_SANDI}" required autocomplete="new-password"></label>
+          <button class="btn primer lebar" type="submit">💾 Simpan frasa sandi</button>
+          <div class="umpan" aria-live="polite"></div>
+        </form>
+      </section>`;
+    $("#form-sandi").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target, u = $("#form-sandi .umpan");
+      const s1 = f.s1.value, s2 = f.s2.value;
+      if (s1.trim().length < MIN_SANDI) { u.innerHTML = `<p class="belum">Frasa sandi minimal ${MIN_SANDI} karakter.</p>`; return; }
+      if (/^\d+$/.test(s1.trim())) { u.innerHTML = `<p class="belum">Jangan hanya angka. Gunakan beberapa kata, misalnya "kopi pagi di perpustakaan".</p>`; return; }
+      if (s1 !== s2) { u.innerHTML = `<p class="belum">Kedua isian tidak sama.</p>`; return; }
+      f.querySelector("button").disabled = true;
+      u.innerHTML = `<p class="redup">Menyimpan…</p>`;
+      const kode = buatKodePemulihan();
+      const rekam = await buatRekam(s1.trim());
+      rekam.pemulihan = await buatRekam(kode.replace(/-/g, ""));
+      rekam.dibuat = Date.now();
+      if (!tulisSandi(rekam)) { u.innerHTML = `<p class="belum">Peramban menolak menyimpan data. Pastikan tidak memakai mode penyamaran.</p>`; f.querySelector("button").disabled = false; return; }
+      setAdmin(true);
+      tampilkanKodePemulihan(kode, onSimpan);
+    });
+  }
+
+  function tampilkanKodePemulihan(kode, lanjut) {
+    app.innerHTML = `
+      <header class="judul-hal"><p class="kicker">Admin</p><h1>Catat Kode Pemulihan</h1>
+        <p class="redup">Frasa sandi tersimpan. Kode di bawah hanya ditampilkan <b>sekali</b>. Gunakan kode ini bila frasa sandi terlupa.</p></header>
+      <section class="kartu admin-masuk">
+        <p class="kode-pemulihan" style="font:700 1.6rem/1.3 monospace;letter-spacing:.08em;text-align:center;margin:8px 0 16px">${kode}</p>
+        <p class="kecil">Tulis di buku catatan atau simpan di ponsel Anda, jangan di perangkat sekolah ini.</p>
+        <button class="btn primer lebar" id="sudah-catat">✅ Sudah saya catat</button>
+      </section>`;
+    $("#sudah-catat").addEventListener("click", () => { toast("Panel admin terbuka."); (lanjut || halAdmin)(); });
+  }
+
+  function halPemulihan() {
+    app.innerHTML = `
+      <header class="judul-hal"><p class="kicker">Admin</p><h1>Lupa Frasa Sandi</h1>
+        <p class="redup">Masukkan kode pemulihan yang ditampilkan saat frasa sandi dibuat.</p></header>
+      <section class="kartu admin-masuk">
+        <form id="form-pulih" autocomplete="off">
+          <label>Kode pemulihan<input name="kode" placeholder="XXXX-XXXX-XXXX" required autofocus autocapitalize="characters"></label>
+          <button class="btn primer lebar" type="submit">Lanjut</button>
+          <div class="umpan" aria-live="polite"></div>
+        </form>
+        <details class="kecil" style="margin-top:14px"><summary>Kode pemulihan juga hilang?</summary>
+          <p>Hapus data situs ini di pengaturan peramban (Pengaturan → Privasi → Data situs), lalu buka panel admin lagi untuk membuat frasa sandi baru. <b>Perhatian:</b> cara ini juga menghapus profil penjelajah dan data Panel Guru di perangkat ini, jadi ekspor CSV terlebih dahulu bila masih bisa.</p>
+        </details>
+        <p style="margin-top:12px"><a class="btn teks kecil" href="#/admin" id="kembali-masuk">← Kembali</a></p>
+      </section>`;
+    $("#kembali-masuk").addEventListener("click", (e) => { e.preventDefault(); halAdmin(); });
+    $("#form-pulih").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const u = $("#form-pulih .umpan");
+      const sisa = Math.ceil((kunciSampai - Date.now()) / 1000);
+      if (sisa > 0) { u.innerHTML = `<p class="belum">Terlalu banyak percobaan. Coba lagi dalam ${sisa} detik.</p>`; return; }
+      const r = bacaSandi();
+      const kode = rapikanKode(e.target.kode.value).replace(/-/g, "");
+      if (r && await cocokRekam(kode, r.pemulihan)) {
+        gagalAdmin = 0;
+        formSandiBaru("Buat Frasa Sandi Baru", "Kode pemulihan benar. Buat frasa sandi baru; kode pemulihan baru akan dibuatkan.");
+      } else {
+        catatGagal();
+        u.innerHTML = `<p class="belum">Kode pemulihan salah.</p>`;
+      }
+    });
+  }
+
+  function catatGagal() {
+    gagalAdmin++;
+    if (gagalAdmin >= 5) { kunciSampai = Date.now() + 30000 * Math.pow(2, Math.min(kaliKunci++, 5)); gagalAdmin = 0; }
+  }
+  let kaliKunci = 0;
+
   function halAdmin() {
+    if (!adminTerbuka() && !bacaSandi()) {
+      formSandiBaru("Buat Frasa Sandi Admin",
+        "Panel admin belum punya frasa sandi di perangkat ini. Buat sekarang; frasa sandi hanya berlaku di perangkat ini dan tidak disimpan di kode situs.");
+      return;
+    }
     if (!adminTerbuka()) {
       app.innerHTML = `
         <header class="judul-hal"><p class="kicker">Admin</p><h1>Masuk Panel Admin</h1>
           <p class="redup">Khusus guru/pembuat media untuk mengatur ulang papan peringkat.</p></header>
         <section class="kartu admin-masuk">
           <form id="form-admin" autocomplete="off">
-            <label>Password admin<input type="password" name="sandi" inputmode="numeric" required autofocus></label>
+            <label>Frasa sandi admin<input type="password" name="sandi" required autofocus autocomplete="current-password"></label>
             <button class="btn primer lebar" type="submit">🔓 Buka panel</button>
             <div class="umpan" aria-live="polite"></div>
           </form>
+          <p style="margin-top:12px"><a class="btn teks kecil" href="#/admin" id="lupa-sandi">Lupa frasa sandi?</a></p>
         </section>`;
-      $("#form-admin").addEventListener("submit", (e) => {
+      $("#lupa-sandi").addEventListener("click", (e) => { e.preventDefault(); halPemulihan(); });
+      $("#form-admin").addEventListener("submit", async (e) => {
         e.preventDefault();
         const u = $("#form-admin .umpan");
         const sisa = Math.ceil((kunciSampai - Date.now()) / 1000);
         if (sisa > 0) { u.innerHTML = `<p class="belum">Terlalu banyak percobaan. Coba lagi dalam ${sisa} detik.</p>`; return; }
-        if (sha256(e.target.sandi.value.trim()) === HASH_ADMIN) {
-          gagalAdmin = 0;
+        const btn = e.target.querySelector("button");
+        btn.disabled = true;
+        const benar = await cocokRekam(e.target.sandi.value.trim(), bacaSandi());
+        btn.disabled = false;
+        if (benar) {
+          gagalAdmin = 0; kaliKunci = 0;
           setAdmin(true);
           toast("Panel admin terbuka.");
           halAdmin();
         } else {
-          gagalAdmin++;
-          if (gagalAdmin >= 5) { kunciSampai = Date.now() + 30000; gagalAdmin = 0; }
+          catatGagal();
           e.target.sandi.value = "";
-          u.innerHTML = `<p class="belum">Password salah.</p>`;
+          u.innerHTML = `<p class="belum">Frasa sandi salah.</p>`;
         }
       });
       return;
@@ -1351,6 +1478,7 @@
           <p class="redup">Pilih kelas, lalu pilih jenis reset.</p></div>
         <div class="aksi">
           <a class="btn garis" href="#/papan">Lihat papan</a>
+          <button class="btn garis" id="ganti-sandi">🔑 Ganti frasa sandi</button>
           <button class="btn garis" id="kunci-admin">🔒 Kunci panel</button>
         </div>
       </header>
@@ -1361,6 +1489,8 @@
         <ul class="kecil">
           <li>Kemajuan siswa tersimpan di peramban perangkat masing-masing. Reset di sini berlaku untuk perangkat ini (termasuk data kelas di Panel Guru).</li>
           <li>Jika siswa mengirim ulang kode hasil dari perangkatnya, poin lamanya akan ikut masuk kembali. Untuk putaran baru, minta siswa memulai dengan profil baru atau lakukan reset di perangkat siswa.</li>
+          <li>Frasa sandi admin berlaku per perangkat dan tidak tertulis di kode situs. Buat frasa sandi lebih dulu di setiap perangkat yang dipakai guru.</li>
+          <li>Karena situs ini tidak memakai server, frasa sandi hanya mencegah akses sambil lalu. Orang yang memegang perangkat dan memahami alat pengembang peramban tetap dapat mengubah data di perangkat itu.</li>
         </ul>
       </section>`;
     $$("[data-k]").forEach((b) => b.addEventListener("click", () => {
@@ -1368,6 +1498,7 @@
       $$("[data-k]").forEach((x) => x.classList.toggle("aktif", x === b));
       gambar();
     }));
+    $("#ganti-sandi").addEventListener("click", () => formSandiBaru("Ganti Frasa Sandi", "Buat frasa sandi baru untuk perangkat ini. Kode pemulihan baru juga akan dibuatkan."));
     $("#kunci-admin").addEventListener("click", () => { setAdmin(false); toast("Panel admin dikunci."); location.hash = "#/papan"; });
     gambar();
   }
