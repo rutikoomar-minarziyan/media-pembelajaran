@@ -25,6 +25,8 @@ Pemutar memilih suara dengan urutan berikut:
 2. **Suara alami (neural) perangkat** — misalnya “Microsoft Gadis/Ardi Online (Natural)” di Microsoft Edge atau suara Google di Chrome/Android.
 3. Suara bahasa Indonesia lain yang tersedia, atau teks saja.
 
+Berkas audio yang terpasang saat ini dibuat dengan suara AI Microsoft “Gadis” (`id-ID-GadisNeural`), bukan rekaman manusia. Pastikan izin pemakaiannya sebelum media dibagikan. Jika narasi di `js/media.js` disunting, ganti juga berkas audio adegan itu agar suara dan teks tetap sama. Khusus ayat Al-Qur'an di Pos 4, audio hanya membacakan terjemahannya.
+
 Siswa dapat mengganti suara melalui tombol 🔊 di pemutar. Video dimulai pada kecepatan 1,25× (`KECEPATAN_AWAL` di `js/media-player.js`) dan dapat diubah melalui tombol kecepatan. Narasi dibacakan per kalimat dengan jeda dan irama yang bervariasi agar terdengar wajar. Cara membaca singkatan (misalnya AI dan HP) diatur di `lafal` pada `js/media.js` tanpa mengubah teks di layar.
 
 ## Elemen gamifikasi

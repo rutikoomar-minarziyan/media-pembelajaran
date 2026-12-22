@@ -442,7 +442,7 @@
       const sv = daftarSuara();
       const adaAlami = sv.some(suaraAlami);
       pn.innerHTML = `<p class="vd-ps-judul">Suara narator</p>
-        ${narator.rekamanAda ? `<button data-pilih="rekaman" class="${narator.mode === "rekaman" ? "pilih" : ""}">🎙️ Rekaman narator <small>direkomendasikan</small></button>` : ""}
+        ${narator.rekamanAda ? `<button data-pilih="rekaman" class="${narator.mode === "rekaman" ? "pilih" : ""}">🎙️ Suara Kak Rani <small>direkomendasikan</small></button>` : ""}
         ${sv.map((v, i) => `<button data-pilih="v${i}" class="${narator.mode === "tts" && narator.suara === v ? "pilih" : ""}">🗣️ ${esc(v.name.replace(/\s*-\s*Indonesian.*$/i, ""))} ${suaraAlami(v) ? "<small>alami</small>" : ""}</button>`).join("")}
         <button data-pilih="mati" class="${narator.mode === "mati" ? "pilih" : ""}">🔇 Tanpa suara (teks saja)</button>
         ${!narator.rekamanAda && !adaAlami ? `<p class="vd-ps-saran">💡 Perangkat ini belum memiliki suara alami bahasa Indonesia. Buka media di <b>Microsoft Edge</b> atau <b>Chrome di Android</b> untuk suara yang lebih mirip manusia.</p>` : ""}`;
