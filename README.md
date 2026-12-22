@@ -28,11 +28,11 @@ Pemutar memilih suara dengan urutan berikut:
 Siswa dapat mengganti suara melalui tombol 🔊 di pemutar. Narasi dibacakan per kalimat dengan jeda agar terdengar wajar.
 
 ## Elemen gamifikasi
-- **Poin** untuk setiap soal dan misi, serta **bonus revisi** di Pos 4.
+- **Poin** untuk setiap soal dan misi, serta **bonus revisi** di Pos 4. Poin misi diberikan satu kali saja, berapa kali pun tombol Periksa diketuk.
 - **Lencana** tiap pos + lencana tambahan (Langkah Mantap, Pantang Menyerah).
-- **Papan peringkat** (per perangkat dan per kelas melalui Panel Guru).
+- **Papan peringkat** (per perangkat dan per kelas melalui Panel Guru). Penulisan kelas diseragamkan otomatis: “X.2”, “x 2”, dan “10-2” menjadi “X-2”.
 - **Level/misi terkunci bertahap**: pos dan misi berikutnya terbuka setelah yang sebelumnya tuntas.
-- **Umpan balik cepat** dan **kebebasan untuk gagal** (percobaan ulang tanpa pengurangan poin).
+- **Umpan balik cepat** dan **kebebasan untuk gagal** (percobaan ulang tanpa pengurangan poin). Petunjuk untuk jawaban keliru ditulis per soal pada isian `h` di `js/data.js`.
 - **Alur cerita** ekspedisi sebagai pembungkus pembelajaran.
 
 ## Fitur untuk guru (Panel Guru)
