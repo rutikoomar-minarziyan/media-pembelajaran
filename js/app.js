@@ -268,6 +268,40 @@
       </section>`;
   }
 
+  /* ---------- Video materi (data: pos.videoMateri) + tantangannya ---------- */
+  function videoMateri(pos, denganTantangan) {
+    const v = pos.videoMateri;
+    if (!v) return "";
+    return `
+      <section class="kartu video-materi" aria-labelledby="judul-vm-${pos.id}">
+        <div class="vm-baris">
+          <div class="vm-teks">
+            <p class="kicker">Video materi · ${esc(v.durasi)}</p>
+            <h2 id="judul-vm-${pos.id}">${esc(v.judul)}</h2>
+            <p>${esc(v.ket)}</p>
+            <p class="kecil redup">Karya ${esc(v.karya)}</p>
+          </div>
+          <video controls playsinline preload="none" poster="${esc(v.sampul)}" width="1280" height="720" aria-label="Video materi: ${esc(v.judul)}">
+            <source src="${esc(v.berkas)}" type="video/mp4">
+            Perambanmu tidak dapat memutar video. <a href="${esc(v.berkas)}">Unduh videonya</a>.
+          </video>
+        </div>
+        ${denganTantangan ? `
+        <details class="vm-tantangan">
+          <summary>🎯 Tantangan video <small>${v.soal.length} soal · +${A.poinSoal} poin per soal</small></summary>
+          <div class="vm-soal"></div>
+        </details>` : ""}
+      </section>`;
+  }
+  function pasangVideoMateri(pos) {
+    const el = $(".video-materi");
+    const kotak = el && $(".vm-tantangan", el);
+    if (!kotak) return;
+    // Tantangan ini tambahan: tidak mengunci pos atau misi.
+    misiKuis({ id: "vm-" + pos.id, soal: pos.videoMateri.soal, kepala: "" }, $(".vm-soal", kotak), () => toast("Tantangan video tuntas! 🎯"));
+    $("video", el).addEventListener("ended", () => { kotak.open = true; });
+  }
+
   /* ---------------- Halaman: Beranda / masuk ---------------- */
   function halBeranda() {
     const daftar = Object.values(store.profil).sort((a, b) => b.diperbarui - a.diperbarui);
@@ -455,6 +489,7 @@
       </header>
       <div class="cerita"><span aria-hidden="true">📜</span><p>${esc(pos.cerita)}</p></div>
       <div class="media-baris" data-media="${pos.id}">${kartuMedia(pos)}</div>
+      ${videoMateri(pos, true)}
       <details class="materi">
         <summary>🎒 Bekal materi Pos ${pos.nomor}</summary>
         <div class="materi-isi">
@@ -465,6 +500,7 @@
       ${posTuntas(pos) ? lanjutanPos(pos) : ""}`;
 
     pasangMedia(app);
+    pasangVideoMateri(pos);
     const wadah = $("#daftar-misi");
     pos.misi.forEach((m, i) => {
       const el = document.createElement("section");
@@ -559,7 +595,7 @@
   /* ---------- Misi: kuis ---------- */
   function misiKuis(m, el, selesai) {
     const p = P();
-    el.innerHTML = kepalaMisi(m, p.selesai[m.id]) + `<ol class="soal-daftar">${m.soal.map((s, si) => {
+    el.innerHTML = (m.kepala ?? kepalaMisi(m, p.selesai[m.id])) + `<ol class="soal-daftar">${m.soal.map((s, si) => {
       const k = m.id + ":" + si;
       const st = p.soal[k] || { benar: false, coba: 0 };
       return `<li class="soal ${st.benar ? "benar" : ""}" data-si="${si}">
@@ -1562,7 +1598,7 @@
           <h2>🚶 Langkah bermain</h2>
           <ol class="langkah">
             <li>Masukkan nama dan kelas pada halaman awal.</li>
-            <li>Buka <b>Peta</b>, lalu masuki pos yang aktif. Simak <b>Salindia</b> dan tonton <b>Video interaktif</b> (jawab kuis cepat saat video berhenti), lalu baca <b>Bekal materi</b>.</li>
+            <li>Buka <b>Peta</b>, lalu masuki pos yang aktif. Simak <b>Salindia</b> dan tonton <b>Video interaktif</b> (jawab kuis cepat saat video berhenti), lalu baca <b>Bekal materi</b>. Di Pos 2, tonton juga <b>Video materi</b> dan kerjakan tantangannya.</li>
             <li>Selesaikan setiap misi secara berurutan. Misi berikutnya terbuka setelah misi sebelumnya tuntas.</li>
             <li>Pos berikutnya terbuka setelah semua misi di pos sebelumnya tuntas.</li>
             <li>Di <b>Pos 4</b>, tulis teks eksposisi utuh, periksa, nilai diri, revisi, lalu kirim.</li>
@@ -1572,7 +1608,7 @@
         <section class="kartu">
           <h2>🪙 Aturan poin</h2>
           <table class="tabel">
-            <tr><td>Setiap soal terjawab benar (termasuk kuis video)</td><td>+${A.poinSoal}</td></tr>
+            <tr><td>Setiap soal terjawab benar (termasuk kuis dan tantangan video)</td><td>+${A.poinSoal}</td></tr>
             <tr><td>Menyimak salindia satu pos sampai akhir</td><td>+${A.poinSalindia}</td></tr>
             <tr><td>Menuntaskan video interaktif satu pos</td><td>+${A.poinVideo}</td></tr>
             <tr><td>Menyusun struktur teks</td><td>+${A.poinSoal * 2}</td></tr>
@@ -1618,6 +1654,7 @@
           <p class="kicker">Pos ${x.nomor} · ${esc(x.tahap)}</p>
           <h2>${esc(x.nama)}</h2>
           <div class="media-baris" data-media="${x.id}">${kartuMedia(x)}</div>
+          ${videoMateri(x, false)}
           <div class="materi-isi">${x.materi.map((m) => `<article><h3>${esc(m.judul)}</h3><p>${m.isi}</p></article>`).join("")}</div>
         </section>`).join("")}`;
     pasangMedia(app);
