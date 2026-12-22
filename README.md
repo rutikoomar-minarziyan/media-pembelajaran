@@ -43,12 +43,20 @@ Buka tautan **Panel Guru** di bagian bawah halaman (`#/guru`):
 4. Rekap dapat diekspor ke **CSV** (Excel/Google Sheets) untuk analisis pretest–posttest/N-Gain, dan papan peringkat kelas dapat ditampilkan di proyektor.
 
 ## Panel Admin (reset peringkat)
-Buka **Papan Peringkat → 🔒 Admin: reset peringkat** atau tautan **Admin** di bagian bawah halaman (`#/admin`), lalu masukkan password admin. Pilih kelas (atau semua kelas), kemudian:
+Buka **Papan Peringkat → 🔒 Admin: reset peringkat** atau tautan **Admin** di bagian bawah halaman (`#/admin`), lalu masukkan frasa sandi admin. Saat pertama kali dibuka di suatu perangkat, guru diminta membuat frasa sandi sendiri. Pilih kelas (atau semua kelas), kemudian:
 - **Reset poin** — poin menjadi 0 untuk putaran baru; kemajuan, lencana, tulisan, dan nilai rubrik tetap tersimpan.
 - **Kosongkan data kelas** — menghapus kode hasil yang dimasukkan di Panel Guru (ekspor CSV dahulu bila perlu).
 - **Reset total** — menghapus profil penjelajah beserta kemajuannya di perangkat ini.
 
-Panel terkunci kembali saat tab ditutup atau tombol **Kunci panel** ditekan; lima kali salah password mengunci formulir selama 30 detik. Password disimpan sebagai sidik SHA-256 di `js/app.js` (`HASH_ADMIN`). Untuk menggantinya, hitung SHA-256 password baru lalu ganti nilai tersebut.
+Panel terkunci kembali saat tab ditutup atau tombol **Kunci panel** ditekan; lima kali salah mengunci formulir selama 30 detik (makin lama bila terus salah).
+
+**Frasa sandi admin** tidak tertulis di kode situs. Setiap perangkat menyimpan frasa sandinya sendiri dalam bentuk hash PBKDF2-SHA256 dengan salt (atau SHA-256 berulang bila situs dibuka lewat `file://`).
+- Minimal 8 karakter dan tidak boleh hanya angka.
+- Setelah dibuat, situs menampilkan **kode pemulihan** satu kali. Catat kode itu; tautan **Lupa frasa sandi?** memakainya untuk membuat frasa sandi baru.
+- Tombol **Ganti frasa sandi** ada di dalam panel.
+- Bila kode pemulihan juga hilang, hapus data situs di pengaturan peramban lalu buat frasa sandi baru. Cara ini ikut menghapus profil dan data Panel Guru di perangkat itu.
+
+Keterbatasan: situs ini tidak memakai server, sehingga frasa sandi hanya mencegah akses sambil lalu. Orang yang memegang perangkat dan memahami alat pengembang peramban tetap dapat mengubah data di perangkat itu.
 
 ## Menjalankan
 Tidak perlu instalasi atau server. Cukup buka `index.html` di peramban.
