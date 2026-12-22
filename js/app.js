@@ -236,6 +236,38 @@
     }
   }
 
+  /* ---------------- Informasi CP dan ATP ---------------- */
+  function infoPembelajaran() {
+    const C = D.capaian;
+    let no = 0;
+    return `
+      <section class="kartu info-cp" aria-labelledby="judul-cp">
+        <h2 id="judul-cp">🎯 Capaian dan alur tujuan pembelajaran</h2>
+        <h3>Capaian Pembelajaran (CP)</h3>
+        <p class="kecil redup">Bahasa Indonesia · ${esc(C.fase)} · Elemen ${esc(C.elemen)}</p>
+        <blockquote>${esc(C.bunyi)}</blockquote>
+        <p>${esc(C.penerapan)}</p>
+        <h3>Alur Tujuan Pembelajaran (ATP) teks eksposisi</h3>
+        <ol class="alur-tp">
+          ${D.alurTujuan.map((a) => {
+            const x = D.pos.find((q) => q.id === a.pos);
+            return `<li>
+              <p class="alur-pos"><b>Pos ${x.nomor}: ${esc(x.nama)}</b> <small>${esc(x.tahap)}</small></p>
+              <div>
+                ${a.tujuan.map((t) => `<p><b>TP ${++no}.</b> ${esc(t)}</p>`).join("")}
+                <p class="kecil redup"><b>Bukti ketercapaian:</b> ${esc(a.bukti)}</p>
+              </div>
+            </li>`;
+          }).join("")}
+        </ol>
+        <details class="kecil">
+          <summary>Dasar peraturan dan sumber</summary>
+          <p><b>CP:</b> ${esc(C.dasar)}</p>
+          <p><b>ATP:</b> ${esc(D.sumberAlur)}</p>
+        </details>
+      </section>`;
+  }
+
   /* ---------------- Halaman: Beranda / masuk ---------------- */
   function halBeranda() {
     const daftar = Object.values(store.profil).sort((a, b) => b.diperbarui - a.diperbarui);
@@ -268,6 +300,7 @@
           <p class="kecil redup">Kemajuanmu tersimpan di peramban perangkat ini.</p>
         </div>
       </section>
+      ${infoPembelajaran()}
       <section class="kartu-grid tiga">
         <a class="kartu tautan" href="#/petunjuk"><h3>📘 Petunjuk penggunaan</h3><p>Cara bermain, aturan poin, dan lencana.</p></a>
         <a class="kartu tautan" href="#/materi"><h3>🗺️ Bekal materi</h3><p>Ringkasan teks eksposisi dari setiap pos.</p></a>
@@ -1554,12 +1587,8 @@
           <h2>🏅 Lencana</h2>
           <ul class="daftar-lencana">${Object.values(D.lencana).map((l) => `<li><span>${l.ikon}</span><div><b>${esc(l.nama)}</b><small>${esc(l.ket)}</small></div></li>`).join("")}</ul>
         </section>
-        <section class="kartu">
-          <h2>🎯 Capaian & tujuan pembelajaran</h2>
-          <p class="kecil">${esc(D.capaian)}</p>
-          <ol class="kecil">${D.tujuan.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>
-        </section>
       </div>
+      ${infoPembelajaran()}
       <section class="kartu">
         <h2>🗺️ Matriks Ekspedisi</h2>
         <div class="gulir"><table class="tabel matriks">

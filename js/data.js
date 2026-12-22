@@ -11,17 +11,53 @@ const EKSPEDISI = {
   subjudul: "Menjelajah Teks Eksposisi",
   sasaran: "Kelas X SMA (Fase E)",
 
-  capaian:
-    "Peserta didik mampu menulis gagasan, pikiran, dan pandangan untuk berbagai tujuan secara logis, kritis, dan kreatif (Capaian Pembelajaran Bahasa Indonesia Fase E, elemen menulis).",
+  /* ---------- Capaian Pembelajaran (CP) ----------
+     Bunyi CP mengikuti Keputusan Kepala BSKAP Nomor 046/H/KR/2025.
+     Keputusan Kepala BKPDM Nomor 020 Tahun 2026 hanya mengubah CP
+     Pendidikan Agama dan Budi Pekerti, sehingga CP ini tetap berlaku. */
+  capaian: {
+    fase: "Fase E (kelas X SMA/MA/SMK/MAK)",
+    elemen: "Menulis",
+    bunyi:
+      "Menulis gagasan, pandangan, arahan, pesan, dan/atau imajinasi dalam berbagai tipe teks secara logis, kritis, dan kreatif; dan memublikasikan hasil karya di media cetak, elektronik, dan/atau digital.",
+    penerapan:
+      "Dalam media ini, capaian tersebut dipelajari melalui teks eksposisi: kamu menulis pendapat tentang isu aktual dan mendukungnya dengan fakta, data, atau pendapat ahli.",
+    dasar:
+      "Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran, sebagaimana diubah dengan Keputusan Kepala BKPDM Nomor 020 Tahun 2026 (perubahan hanya pada Pendidikan Agama dan Budi Pekerti)."
+  },
 
-  tujuan: [
-    "Menentukan topik berupa isu aktual dan merumuskan tesis yang jelas.",
-    "Menyusun struktur teks eksposisi (tesis, argumentasi, penegasan ulang) secara runtut.",
-    "Mengembangkan argumen yang didukung fakta, data, atau pendapat ahli.",
-    "Menggunakan kaidah kebahasaan teks eksposisi: istilah teknis, konjungsi kausalitas, dan kata kerja mental.",
-    "Menggunakan diksi baku, kalimat efektif, serta ejaan dan tanda baca sesuai EYD Edisi V.",
-    "Menulis, menilai diri, dan merevisi teks eksposisi utuh tiga sampai empat paragraf."
+  /* ---------- Alur Tujuan Pembelajaran (ATP) ----------
+     Satu tahap untuk setiap pos, berurutan. */
+  alurTujuan: [
+    {
+      pos: "pos1",
+      tujuan: ["Menentukan topik berupa isu aktual dan merumuskan tesis yang jelas."],
+      bukti: "Peta gagasan berisi isu, tesis, dan ide pendukung."
+    },
+    {
+      pos: "pos2",
+      tujuan: [
+        "Menyusun struktur teks eksposisi (tesis, argumentasi, penegasan ulang) secara runtut.",
+        "Mengembangkan argumen yang didukung fakta, data, atau pendapat ahli."
+      ],
+      bukti: "Susunan teks yang runtut dan dua argumen yang menyebutkan sumber."
+    },
+    {
+      pos: "pos3",
+      tujuan: [
+        "Menggunakan kaidah kebahasaan teks eksposisi: istilah teknis, konjungsi kausalitas, dan kata kerja mental.",
+        "Menggunakan diksi baku, kalimat efektif, serta ejaan dan tanda baca sesuai EYD Edisi V."
+      ],
+      bukti: "Kalimat efektif dan konjungsi dipilih dengan tepat; lima kesalahan ejaan ditemukan."
+    },
+    {
+      pos: "pos4",
+      tujuan: ["Menulis, menilai diri, dan merevisi teks eksposisi utuh tiga sampai empat paragraf."],
+      bukti: "Teks eksposisi utuh yang sudah dinilai sendiri, direvisi, dan dikirim."
+    }
   ],
+  sumberAlur:
+    "Dikembangkan dari ATP Bahasa Indonesia Fase E susunan Iin Andini, Hilmawati, dan Joko Arwanto, terutama tujuan 4 (menyajikan gagasan dalam teks informasional dengan kaidah kebahasaan yang tepat) dan tujuan 8 (menulis teks eksposisi), lalu disesuaikan dengan CP yang berlaku.",
 
   /* ---------- Aturan main gamifikasi ---------- */
   aturan: {
