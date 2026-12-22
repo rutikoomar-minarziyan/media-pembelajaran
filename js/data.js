@@ -92,7 +92,8 @@ const EKSPEDISI = {
                 "Legenda terjadinya Situ Gintung"
               ],
               k: 1,
-              u: "Tepat! Isu gawai dan kualitas tidur remaja bersifat aktual dan dapat dibuktikan dengan data. Pilihan lain termasuk teks cerita pengalaman, prosedur, dan cerita rakyat."
+              u: "Tepat! Isu gawai dan kualitas tidur remaja bersifat aktual dan dapat dibuktikan dengan data. Pilihan lain termasuk teks cerita pengalaman, prosedur, dan cerita rakyat.",
+              h: "Tanyakan pada setiap pilihan: apakah ini isu yang sedang hangat dan dapat dibuktikan dengan data? Cerita pengalaman, resep, dan legenda bukan bahan eksposisi."
             },
             {
               t: "Manakah yang merupakan pernyataan tesis yang baik?",
@@ -103,7 +104,8 @@ const EKSPEDISI = {
                 "Saya suka bermain gim di gawai."
               ],
               k: 2,
-              u: "Benar! Tesis berbentuk pernyataan, memuat sikap yang jelas (perlu membatasi), dan dapat dibuktikan. Pilihan lain berupa pertanyaan, definisi umum, atau kesukaan pribadi."
+              u: "Benar! Tesis berbentuk pernyataan, memuat sikap yang jelas (perlu membatasi), dan dapat dibuktikan. Pilihan lain berupa pertanyaan, definisi umum, atau kesukaan pribadi.",
+              h: "Tesis bukan pertanyaan, definisi, atau kesukaan pribadi. Cari kalimat yang menyatakan sikap tentang suatu isu (misalnya dengan kata “perlu”) sekaligus menyebutkan alasannya."
             },
             {
               t: "Tesis: “Sekolah perlu memperbanyak ruang terbuka hijau.” Ide pendukung yang paling relevan adalah …",
@@ -114,7 +116,8 @@ const EKSPEDISI = {
                 "Lapangan basket sekolah sedang diperbaiki."
               ],
               k: 1,
-              u: "Tepat! Ide pendukung harus berkaitan langsung dengan tesis dan menjelaskan alasan mengapa pendapat itu benar."
+              u: "Tepat! Ide pendukung harus berkaitan langsung dengan tesis dan menjelaskan alasan mengapa pendapat itu benar.",
+              h: "Sisipkan kata “karena” di antara tesis dan setiap pilihan. Pilihan mana yang menjelaskan manfaat ruang terbuka hijau?"
             },
             {
               t: "Manakah yang berupa fakta atau data, bukan opini?",
@@ -125,7 +128,8 @@ const EKSPEDISI = {
                 "Buku cetak jauh lebih seru daripada buku digital."
               ],
               k: 1,
-              u: "Benar! Fakta atau data dapat diperiksa kebenarannya dan biasanya memuat sumber serta angka. Pilihan lain merupakan opini pribadi."
+              u: "Benar! Fakta atau data dapat diperiksa kebenarannya dan biasanya memuat sumber serta angka. Pilihan lain merupakan opini pribadi.",
+              h: "Fakta dapat diperiksa kebenarannya. Cari kalimat yang menyebutkan sumber dan angka, bukan penilaian seperti “paling menyenangkan” atau “menurut saya”."
             }
           ]
         },
@@ -214,19 +218,22 @@ const EKSPEDISI = {
               t: "“Oleh karena itu, penggunaan kantong plastik sekali pakai harus dikurangi mulai dari lingkungan sekolah.” Kutipan ini termasuk bagian …",
               o: ["Tesis", "Argumentasi", "Penegasan ulang"],
               k: 2,
-              u: "Tepat! Ungkapan “oleh karena itu” dan isi yang menegaskan kembali sikap penulis menandai penegasan ulang."
+              u: "Tepat! Ungkapan “oleh karena itu” dan isi yang menegaskan kembali sikap penulis menandai penegasan ulang.",
+              h: "Perhatikan ungkapan pembuka kutipan. “Oleh karena itu” menarik simpulan dari hal yang sudah dibahas. Di bagian mana penulis menyimpulkan?"
             },
             {
               t: "“Hoaks di media sosial kian meresahkan. Masyarakat, terutama pelajar, perlu dibekali kemampuan memeriksa kebenaran informasi.” Kutipan ini termasuk bagian …",
               o: ["Tesis", "Argumentasi", "Penegasan ulang"],
               k: 0,
-              u: "Benar! Kutipan ini memperkenalkan isu dan menyatakan pendapat awal penulis, ciri khas tesis."
+              u: "Benar! Kutipan ini memperkenalkan isu dan menyatakan pendapat awal penulis, ciri khas tesis.",
+              h: "Kutipan ini baru mengenalkan masalah hoaks lalu menyampaikan pendapat dengan kata “perlu”, tanpa data dan tanpa simpulan. Di bagian mana isu pertama kali diperkenalkan?"
             },
             {
               t: "“Hasil PISA 2022 menunjukkan skor literasi membaca Indonesia sebesar 359 poin. Angka ini menandakan kemampuan memahami bacaan masih perlu ditingkatkan.” Kutipan ini termasuk bagian …",
               o: ["Tesis", "Argumentasi", "Penegasan ulang"],
               k: 1,
-              u: "Tepat! Kutipan ini menyajikan data sebagai bukti pendukung pendapat, ciri khas argumentasi."
+              u: "Tepat! Kutipan ini menyajikan data sebagai bukti pendukung pendapat, ciri khas argumentasi.",
+              h: "Perhatikan angka dan sumber yang disebutkan. Bagian mana yang bertugas menyajikan bukti untuk memperkuat pendapat?"
             },
             {
               t: "Argumen manakah yang paling kuat?",
@@ -237,7 +244,8 @@ const EKSPEDISI = {
                 "Saya tidak suka melihat sampah plastik."
               ],
               k: 2,
-              u: "Benar! Argumen yang kuat menyajikan alasan logis dan fakta, bukan perasaan pribadi atau anggapan umum."
+              u: "Benar! Argumen yang kuat menyajikan alasan logis dan fakta, bukan perasaan pribadi atau anggapan umum.",
+              h: "Singkirkan pilihan yang hanya berisi perasaan pribadi atau anggapan “semua orang tahu”. Cari yang menjelaskan sebab dan akibat secara nyata."
             }
           ]
         },
@@ -302,7 +310,8 @@ const EKSPEDISI = {
                 "Kami naik ke atas panggung untuk menerima penghargaan."
               ],
               k: 2,
-              u: "Tepat! Pilihan lain mengandung pemborosan kata (para … -siswa, naik ke atas) atau subjek yang tidak jelas karena diawali kata depan “bagi”."
+              u: "Tepat! Pilihan lain mengandung pemborosan kata (para … -siswa, naik ke atas) atau subjek yang tidak jelas karena diawali kata depan “bagi”.",
+              h: "Periksa dua hal: adakah kata yang maknanya berulang (seperti “naik” dan “ke atas”), dan apakah subjeknya jelas tanpa didahului kata depan seperti “bagi”?"
             },
             {
               t: "Kalimat “Gawai bikin pelajar jadi males belajar banget.” paling tepat disunting menjadi …",
@@ -313,7 +322,8 @@ const EKSPEDISI = {
                 "Gawai itu bikin pelajar sangat malas sekali belajar."
               ],
               k: 1,
-              u: "Benar! Kalimat itu memakai diksi baku (membuat, malas), lebih objektif, dan tidak boros (sangat … sekali)."
+              u: "Benar! Kalimat itu memakai diksi baku (membuat, malas), lebih objektif, dan tidak boros (sangat … sekali).",
+              h: "Cari kalimat yang bebas dari kata percakapan (“bikin”, “males”, “jadi”) dan tidak memakai “sangat” bersama “sekali”."
             },
             {
               t: "Manakah kalimat yang tidak boros kata?",
@@ -324,7 +334,8 @@ const EKSPEDISI = {
                 "Menurut pendapat saya, sampah harus dipilah."
               ],
               k: 0,
-              u: "Tepat! “Agar supaya”, “sangat … sekali”, dan “menurut pendapat saya” merupakan bentuk pleonasme (boros kata)."
+              u: "Tepat! “Agar supaya”, “sangat … sekali”, dan “menurut pendapat saya” merupakan bentuk pleonasme (boros kata).",
+              h: "Cari pasangan kata yang maknanya sama dalam satu kalimat, misalnya “agar” dan “supaya”. Kalimat yang memuat pasangan seperti itu boros kata."
             },
             {
               t: "Manakah penulisan istilah yang baku?",
@@ -335,7 +346,8 @@ const EKSPEDISI = {
                 "analisa, praktik, sistem"
               ],
               k: 1,
-              u: "Benar! Bentuk baku menurut KBBI adalah analisis, praktik, dan sistem."
+              u: "Benar! Bentuk baku menurut KBBI adalah analisis, praktik, dan sistem.",
+              h: "Ingat kata turunannya: orang yang berpraktik disebut “praktikan”, dan sesuatu yang teratur disebut “sistematis”. Huruf vokalnya membantumu menemukan bentuk baku."
             }
           ]
         },
@@ -349,31 +361,36 @@ const EKSPEDISI = {
               t: "Banyak pelajar mengantuk di kelas ___ kurang tidur pada malam hari.",
               o: ["tetapi", "karena", "kemudian", "meskipun"],
               k: 1,
-              u: "Tepat! “Karena” menyatakan sebab: mengantuk disebabkan kurang tidur."
+              u: "Tepat! “Karena” menyatakan sebab: mengantuk disebabkan kurang tidur.",
+              h: "Tentukan hubungan kedua bagian kalimat: kurang tidur adalah penyebab mengantuk. Konjungsi mana yang menandai sebab, bukan pertentangan atau urutan waktu?"
             },
             {
               t: "Hutan di hulu sungai terus ditebang ___ banjir kerap melanda kawasan hilir.",
               o: ["sehingga", "sedangkan", "lalu", "walaupun"],
               k: 0,
-              u: "Benar! “Sehingga” menyatakan akibat dari penebangan hutan."
+              u: "Benar! “Sehingga” menyatakan akibat dari penebangan hutan.",
+              h: "Banjir terjadi setelah hutan ditebang dan disebabkan olehnya. Pilih konjungsi yang memperkenalkan akibat, bukan pertentangan atau urutan waktu."
             },
             {
               t: "Penggunaan kendaraan pribadi terus meningkat. ___, kemacetan di kota besar semakin parah.",
               o: ["Namun", "Selain itu", "Akibatnya", "Sementara itu"],
               k: 2,
-              u: "Tepat! “Akibatnya” adalah konjungsi antarkalimat yang menyatakan hubungan sebab-akibat."
+              u: "Tepat! “Akibatnya” adalah konjungsi antarkalimat yang menyatakan hubungan sebab-akibat.",
+              h: "Kemacetan timbul karena jumlah kendaraan bertambah. Cari penghubung antarkalimat yang menandai akibat, bukan pertentangan atau tambahan informasi."
             },
             {
               t: "Para ahli ___ bahwa membaca sejak dini dapat meningkatkan kemampuan berpikir kritis. Kata kerja mental yang tepat adalah …",
               o: ["berlari", "meyakini", "menulis", "membeli"],
               k: 1,
-              u: "Benar! “Meyakini” merupakan kata kerja mental karena menunjukkan aktivitas berpikir."
+              u: "Benar! “Meyakini” merupakan kata kerja mental karena menunjukkan aktivitas berpikir.",
+              h: "Kata kerja mental menggambarkan kegiatan pikiran, bukan gerak tubuh atau perbuatan yang tampak. Mana yang terjadi di dalam pikiran para ahli?"
             },
             {
               t: "Istilah teknis yang paling tepat untuk topik pencemaran laut adalah …",
               o: ["ekosistem", "kekasih", "liburan", "lezat"],
               k: 0,
-              u: "Tepat! “Ekosistem” adalah istilah teknis bidang lingkungan."
+              u: "Tepat! “Ekosistem” adalah istilah teknis bidang lingkungan.",
+              h: "Istilah teknis dipakai dalam bidang ilmu tertentu. Mana kata yang akan kamu temukan dalam buku Biologi tentang lingkungan laut?"
             }
           ]
         },
@@ -500,10 +517,10 @@ const EKSPEDISI = {
       "bikin": "membuat", "aja": "saja", "banget": "sangat", "udah": "sudah", "udh": "sudah",
       "kayak": "seperti", "gimana": "bagaimana", "emang": "memang", "males": "malas",
       "cuma": "hanya", "kalo": "kalau/jika", "pake": "pakai/menggunakan", "tau": "tahu",
-      "sih": "(hapus)", "dong": "(hapus)", "deh": "(hapus)", "gue": "saya", "gua": "saya",
+      "sih": "(hapus)", "dong": "(hapus)", "deh": "(hapus)", "gue": "saya",
       "lo": "Anda/kamu", "lu": "Anda/kamu", "dapet": "dapat", "ngerti": "mengerti",
       "liat": "lihat", "bener": "benar", "pengen": "ingin", "pingin": "ingin", "nyari": "mencari",
-      "makin": "semakin", "gitu": "begitu", "gini": "begini", "yg": "yang", "dgn": "dengan",
+      "gitu": "begitu", "gini": "begini", "yg": "yang", "dgn": "dengan",
       "tdk": "tidak", "krn": "karena", "utk": "untuk", "jd": "jadi", "sdh": "sudah", "bgt": "sangat",
       "analisa": "analisis", "praktek": "praktik", "sistim": "sistem", "resiko": "risiko",
       "karna": "karena", "menghimbau": "mengimbau", "himbauan": "imbauan", "aktifitas": "aktivitas",
@@ -513,8 +530,28 @@ const EKSPEDISI = {
       "produktifitas": "produktivitas", "sekedar": "sekadar", "tehnologi": "teknologi",
       "tekhnologi": "teknologi", "telpon": "telepon", "fikir": "pikir", "berfikir": "berpikir",
       "pemikiran2": "pemikiran-pemikiran", "dimana": "di mana", "kemaren": "kemarin",
-      "rubah": "ubah", "trampil": "terampil", "ketrampilan": "keterampilan", "propinsi": "provinsi"
+      "dirubah": "diubah", "di rubah": "diubah", "trampil": "terampil", "ketrampilan": "keterampilan", "propinsi": "provinsi"
     },
+    // kata kerja pasif yang awalan di-nya harus disambung: "di buang" → "dibuang".
+    // Jangan masukkan kata yang juga dapat menjadi tempat/waktu (negeri, kursi, tutup, pukul, pendidikan).
+    kataKerjaDi: [
+      "ajak ajar ambil antar atur baca bakar bantu bawa bayar beli beri buang buat buka butuhkan",
+      "cari cegah cetak ciptakan coba cuci dapatkan dorong dukung ganti gunakan hapus hitung ikat ikuti",
+      "jadikan jaga jelaskan jual kaji kelola kenal kirim kumpulkan kurangi larang latih lihat lakukan makan manfaatkan minum minta",
+      "olah pakai paksa pandang pelajari perlukan pilah pilih pinjam potong rancang rasakan rawat rusak sebabkan sebut sebutkan",
+      "simpan simpulkan susun tanam tangkap tebang tegaskan tekan teliti temukan tentukan terapkan terima tingkatkan tolak tuduh tulis ubah uji ukur undang",
+      "abaikan akibatkan anggap arahkan batalkan berikan biarkan biasakan bicarakan bersihkan buktikan butuhkan canangkan dasarkan",
+      "gabungkan galakkan gambarkan gerakkan gunakan hadapkan harapkan hasilkan hentikan hidangkan hubungkan hilangkan informasikan ingatkan",
+      "izinkan jalankan kaitkan katakan keluarkan kembalikan kembangkan kemukakan kenakan kenalkan kerjakan khawatirkan laksanakan lanjutkan laporkan",
+      "lestarikan letakkan luncurkan maksudkan masukkan mudahkan musnahkan nyatakan optimalkan paparkan perbolehkan perhatikan perkenalkan perkirakan",
+      "perkuat perlihatkan permudah pertahankan pertanyakan pertimbangkan pisahkan prioritaskan publikasikan rasakan rekomendasikan rencanakan rugikan",
+      "sampaikan sarankan sediakan selamatkan selenggarakan selesaikan sepelekan serahkan siapkan simpulkan sosialisasikan tampilkan tanamkan tayangkan",
+      "tetapkan timbulkan tinggalkan tuliskan tunjukkan turunkan ucapkan umumkan ungkapkan untungkan uraikan utamakan wajibkan wujudkan",
+      "alami akhiri atasi awali awasi banjiri batasi bebani bekali biayai cemari cintai cermati curigai dampingi danai dasari datangi dominasi",
+      "fasilitasi gemari hadapi hadiri hargai hindari hormati identifikasi imbangi jalani jauhi kendarai ketahui khianati konsumsi kuasai kunjungi",
+      "lalui lengkapi lindungi miliki minati modifikasi mulai naungi nikmati obati pahami patuhi pengaruhi penuhi percayai perbaiki perbarui racuni",
+      "sadari sayangi sepakati sertai setujui sikapi soroti sukai taati tandai tangani tanggapi temani temui turuti verifikasi wakili warnai waspadai yakini"
+    ],
     pleonasme: [
       "naik ke atas", "turun ke bawah", "mundur ke belakang", "maju ke depan", "agar supaya",
       "sangat sekali", "demi untuk", "adalah merupakan", "para siswa-siswa", "menurut pendapat saya",

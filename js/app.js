@@ -25,10 +25,31 @@
     } catch (e) { /* mode privat: data hanya bertahan selama sesi */ }
   }
 
+  /* Menyeragamkan penulisan kelas agar "X.2", "x 2", "Kelas X2", dan "10-2" terbaca sama: "X-2". */
+  function normKelas(s) {
+    const asli = String(s == null ? "" : s).trim();
+    let k = asli.toUpperCase().replace(/^KELAS(?![A-WYZ])[^A-Z0-9]*/, "");
+    k = k.replace(/^1([0-2])(?!\d)/, (_, d) => ["X", "XI", "XII"][+d]);
+    // Pisahkan tingkat yang menempel dengan rombel atau jurusan: X2, XE1, XIPA2
+    k = k.replace(/^(XII|XI|X)(?=\d|[A-H](?![A-Z])|MIPA|MIA|IPA|IPS|IIS|BAHASA|AGAMA)/, "$1-");
+    const bagian = (k.match(/[^\W\d_]+|\d+/g) || []).map((x) => (/^\d/.test(x) ? String(+x) : x));
+    // Huruf rombel tunggal ditulis serangkai dengan nomornya: X-E1
+    return bagian.reduce((a, x, i) => a + (i === 0 || (i > 1 && /^\d/.test(x) && /^[A-Z]$/.test(bagian[i - 1])) ? "" : "-") + x, "") || asli;
+  }
+
   let store = baca(KUNCI, { profil: {}, aktif: null });
   let guru = baca(KUNCI_GURU, { hasil: {} });
   const simpan = () => tulis(KUNCI, store);
   const simpanGuru = () => tulis(KUNCI_GURU, guru);
+  // Seragamkan juga data yang tersimpan sebelum aturan penulisan kelas berlaku
+  [[store.profil, simpan], [guru.hasil, simpanGuru]].forEach(([data, simpanData]) => {
+    let berubah = false;
+    Object.values(data).forEach((x) => {
+      const k = normKelas(x.kelas);
+      if (k !== x.kelas) { x.kelas = k; berubah = true; }
+    });
+    if (berubah) simpanData();
+  });
   const P = () => (store.aktif ? store.profil[store.aktif] : null);
 
   function profilBaru(nama, kelas) {
@@ -39,6 +60,7 @@
       lencana: [],
       selesai: {},      // misiId -> true
       soal: {},         // soalKey -> {benar:bool, coba:int}
+      poinMisi: {},     // misiId -> true bila poin misi sudah diberikan
       peta: null,
       argumen: null,
       media: { salindia: {}, video: {} },
@@ -73,6 +95,16 @@
     simpan();
     toast(`+${n} poin · ${alasan}`);
     perbaruiChip();
+  }
+
+  // Poin misi hanya diberikan satu kali, berapa kali pun tombol Periksa diketuk
+  function tambahPoinMisi(misiId, n, alasan) {
+    const p = P();
+    if (!p) return;
+    p.poinMisi = p.poinMisi || {};
+    if (p.poinMisi[misiId] || p.selesai[misiId]) return;
+    p.poinMisi[misiId] = true;
+    tambahPoin(n, alasan);
   }
 
   function beriLencana(kode) {
@@ -246,7 +278,7 @@
       e.preventDefault();
       const f = new FormData(e.target);
       const nama = String(f.get("nama")).trim();
-      const kelas = String(f.get("kelas")).trim();
+      const kelas = normKelas(f.get("kelas"));
       if (!nama || !kelas) return;
       const p = profilBaru(nama, kelas);
       store.profil[p.id] = p;
@@ -534,7 +566,7 @@
           li.classList.remove("goyang");
           void li.offsetWidth;
           li.classList.add("goyang");
-          umpan.innerHTML = `<p class="belum">✗ Belum tepat. Penjelajah boleh salah arah—coba pilihan lain! ${s.h ? esc(s.h) : "Baca kembali bekal materi bila perlu."}</p>`;
+          umpan.innerHTML = `<p class="belum">✗ Belum tepat. Penjelajah boleh salah arah—coba pilihan lain!<br><b>Petunjuk:</b> ${esc(s.h || "Baca kembali bekal materi bila perlu.")}</p>`;
         }
       }));
     });
@@ -601,7 +633,8 @@
         p.peta = data;
         simpan();
         if (!p.selesai[m.id]) {
-          tambahPoin(A.poinMisiTulis, "Peta rute selesai");
+          tambahPoinMisi(m.id, A.poinMisiTulis, "Peta rute selesai");
+          $("[type=submit]", el).disabled = true;
           setTimeout(selesai, 1400);
         } else toast("Peta rute diperbarui.");
       }
@@ -656,8 +689,9 @@
       gambar();
       const u = $(".umpan", el);
       if (nBenar === urut.length) {
+        $$("button", el).forEach((b) => (b.disabled = true));
         u.innerHTML = `<p class="ok">✓ Jembatan kokoh! Susunanmu tepat: tesis → argumentasi → penegasan ulang.</p>`;
-        tambahPoin(A.poinSoal * 2, "Struktur teks tersusun");
+        tambahPoinMisi(m.id, A.poinSoal * 2, "Struktur teks tersusun");
         setTimeout(selesai, 1200);
       } else {
         u.innerHTML = `<p class="belum">✗ ${nBenar} dari ${urut.length} balok sudah di tempat yang tepat (hijau). Ingat: paragraf pembuka memperkenalkan isu dan pendapat; paragraf penutup diawali ungkapan penegasan seperti “dengan demikian”. Coba lagi!</p>`;
@@ -719,7 +753,8 @@
         p.argumen = teks;
         simpan();
         if (!p.selesai[m.id]) {
-          tambahPoin(A.poinMisiTulis, "Dua argumen tersusun");
+          tambahPoinMisi(m.id, A.poinMisiTulis, "Dua argumen tersusun");
+          $("[type=submit]", el).disabled = true;
           setTimeout(selesai, 1600);
         } else toast("Argumen diperbarui.");
       }
@@ -754,7 +789,8 @@
       salahTanda.forEach((i) => $(`[data-i="${i}"]`, el).classList.add("keliru-tanda"));
       const u = $(".umpan", el);
       if (ketemu === total && !salahTanda.length) {
-        tambahPoin(A.poinSoal * total, "Penyunting jeli!");
+        tambahPoinMisi(m.id, A.poinSoal * total, "Penyunting jeli!");
+        $("[data-periksa]", el).disabled = true;
         u.innerHTML = `<p class="ok">✓ Hebat! Kamu menemukan semua kesalahan.</p>`;
         $$(".kata", el).forEach((b) => {
           const x = m.teks[+b.dataset.i];
@@ -769,6 +805,7 @@
   }
 
   /* ---------- Pemeriksa otomatis tulisan akhir ---------- */
+  const KERJA_DI = new Set(D.kamus.kataKerjaDi.join(" ").split(/\s+/));
   function periksaTulisan(judul, teks) {
     const K = D.kamus;
     const par = teks.split(/\n+/).map((x) => x.trim()).filter((x) => x.length);
@@ -815,12 +852,11 @@
 
     // C. Diksi dan kalimat efektif
     const tb = Object.keys(K.tidakBaku).filter((w) => ada(n, w));
-    const di = [];
-    (teks.toLowerCase().match(/\bdi\s+[a-z]+(kan|i)\b/g) || []).forEach((x) => {
-      const w = x.split(/\s+/)[1];
-      if (!["sini", "situ", "mana", "dalam", "luar", "atas", "bawah", "antara", "tepi", "pinggir", "samping", "sekitar", "kanan", "kiri", "pagi", "hari"].includes(w)) di.push(x);
-    });
-    const diSambung = (teks.toLowerCase().match(/\bdi(rumah|sekolah|kelas|kota|desa|dalam|luar|atas|bawah|sini|sana|situ|antara|indonesia|jakarta|depok|sekitar|lingkungan|masyarakat)\b/g) || []);
+    // Hanya kata kerja pasif dalam daftar yang ditandai. Kata lain sesudah "di" dianggap
+    // keterangan tempat/waktu yang memang dipisah (di negeri, di pagi hari, di televisi).
+    const di = (teks.match(/\b[Dd]i\s+[a-z]+\b/g) || []).map((x) => x.toLowerCase().replace(/\s+/, " "))
+      .filter((x) => KERJA_DI.has(x.slice(3)));
+    const diSambung = (teks.toLowerCase().match(/\bdi(negeri|negara|dunia|daerah|jalan|pasar|media|internet|rumah|sekolah|kelas|kota|desa|dalam|luar|atas|bawah|sini|sana|situ|antara|indonesia|jakarta|depok|sekitar|lingkungan|masyarakat)\b/g) || []);
     const salahKata = tb.map((w) => `“${w}” → ${K.tidakBaku[w]}`)
       .concat(di.map((x) => `“${x}” → ${x.replace(/\s+/, "")} (awalan di- disambung)`))
       .concat(diSambung.map((x) => `“${x}” → di ${x.slice(2)} (kata depan di dipisah)`));
@@ -838,11 +874,16 @@
 
     // D. Tanda baca dan kapital
     const masalahTB = [];
-    const awalKecil = kalimat.filter((k) => /^[a-z]/.test(k)).length;
+    // Titik pada alamat situs, gelar, dan singkatan bukan akhir kalimat
+    const tbTeks = teks
+      .replace(/\b(?:https?:\/\/)?(?:[\w-]+\.)+(?:com|id|org|net|gov|edu|info)\b(?:\/[^\s,;]*)?/gi, "Situs")
+      .replace(/\b(?:[A-Z][a-z]{0,2}\.){2,}(?:[A-Z][a-z]{0,2}\b)?/g, "Gelar")
+      .replace(/\b(dll|dsb|dkk|dst|dr|hlm|tgl|no)\.(?=\s+\S)/gi, "$1");
+    const awalKecil = tbTeks.split(/[.!?]+/).map((x) => x.trim()).filter((k) => /^[a-z]/.test(k)).length;
     if (awalKecil) masalahTB.push(`${awalKecil} kalimat diawali huruf kecil`);
     const spasiTB = (teks.match(/\s+[,.;:!?]/g) || []).length;
     if (spasiTB) masalahTB.push(`${spasiTB} spasi sebelum tanda baca`);
-    const tanpaSpasi = (teks.match(/[,.;:](?=[A-Za-z])/g) || []).length;
+    const tanpaSpasi = (tbTeks.match(/[,.;:](?=[A-Za-z])/g) || []).length;
     if (tanpaSpasi) masalahTB.push(`${tanpaSpasi} tanda baca tanpa spasi sesudahnya`);
     const tanpaTitik = par.filter((x) => !/[.!?”"]$/.test(x)).length;
     if (tanpaTitik) masalahTB.push(`${tanpaTitik} paragraf tidak diakhiri tanda titik`);
@@ -1006,7 +1047,7 @@
       T.final = true;
       T.waktuKirim = Date.now();
       simpan();
-      tambahPoin(A.poinTulisanAkhir + A.poinPenilaianDiri, "Tulisan akhir terkirim");
+      tambahPoinMisi(m.id, A.poinTulisanAkhir + A.poinPenilaianDiri, "Tulisan akhir terkirim");
       if (T.bonus) {
         setTimeout(() => tambahPoin(T.bonus, "Bonus revisi"), 700);
         setTimeout(() => beriLencana("perevisi"), 100);
@@ -1482,6 +1523,7 @@
       kodeList.forEach((k) => {
         try {
           const o = typeof k === "string" ? bacaKode(k) : k;
+          o.kelas = normKelas(o.kelas);
           const lama = guru.hasil[o.id];
           if (lama && lama.nilai) o.nilai = lama.nilai;
           if (lama && lama.catatan) o.catatan = lama.catatan;
@@ -1589,5 +1631,5 @@
 
   window.__ekspedisiAPI = { P, simpan, tambahPoin, beriLencana, toast, segarkanMedia };
   // Untuk pengujian
-  window.__ekspedisi = { periksaTulisan, buatKode, bacaKode };
+  window.__ekspedisi = { periksaTulisan, buatKode, bacaKode, normKelas };
 })();
