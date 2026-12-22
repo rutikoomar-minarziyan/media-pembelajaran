@@ -354,7 +354,7 @@ const MEDIA_EKSPEDISI = {
         },
         {
           v: REF("pos2", "resep"),
-          narasi: "Supaya argumenmu kuat, siapkan empat bahan. Pertama, alasan yang logis. Kedua, bukti berupa data atau pendapat ahli. Ketiga, sumber yang jelas. Keempat, kaitkan kembali dengan tesismu."
+          narasi: "Supaya argumenmu kuat, siapkan empat bahan. Pertama, alasan yang logis. Kedua, bukti berupa data atau pendapat ahli. Ketiga, sumber yang jelas. Yang keempat, kaitkan kembali dengan tesismu."
         },
         {
           v: REF("pos2", "lemahKuat"),

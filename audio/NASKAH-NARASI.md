@@ -28,7 +28,7 @@ Tips merekam:
 |---|---|---|
 | 1 | `audio/pos2/1.mp3` | Halo lagi, penjelajah! Kak Rani di sini. Selamat datang di Jembatan Argumen! Kali ini kita belajar menyusun teks eksposisi yang kokoh seperti jembatan. Dengan begitu, pembaca mau menyeberang ke pendapat kita. |
 | 2 | `audio/pos2/2.mp3` | Teks eksposisi tersusun dari tiga balok. Tesis menjadi pembuka, argumentasi menjadi isi, dan penegasan ulang menjadi penutup. Bayangkan kalau satu balok hilang. Jembatan tulisan kita bisa runtuh! |
-| 3 | `audio/pos2/3.mp3` | Supaya argumenmu kuat, siapkan empat bahan. Pertama, alasan yang logis. Kedua, bukti berupa data atau pendapat ahli. Ketiga, sumber yang jelas. Keempat, kaitkan kembali dengan tesismu. |
+| 3 | `audio/pos2/3.mp3` | Supaya argumenmu kuat, siapkan empat bahan. Pertama, alasan yang logis. Kedua, bukti berupa data atau pendapat ahli. Ketiga, sumber yang jelas. Yang keempat, kaitkan kembali dengan tesismu. |
 | 4 | `audio/pos2/4.mp3` | Coba bandingkan dua argumen ini. Argumen yang lemah hanya berisi perasaan atau anggapan, misalnya “semua orang tahu”. Argumen yang kuat menjelaskan sebab dan akibatnya secara logis. Terasa bedanya, kan? |
 | 5 | `audio/pos2/5.mp3` | Bagaimana cara menyajikan data? Polanya sederhana. Sebutkan sumbernya, sampaikan datanya, lalu jelaskan kaitannya dengan tesis. Kamu bisa memakai ungkapan “hal ini menunjukkan bahwa”. |
 | 6 | `audio/pos2/6.mp3` | Terakhir, gunakan ungkapan penanda. Untuk argumen, ada “pertama”, “kedua”, dan “selain itu”. Untuk penegasan ulang, ada “dengan demikian” dan “oleh karena itu”. Sudah siap? Ayo, bangun jembatanmu! |
