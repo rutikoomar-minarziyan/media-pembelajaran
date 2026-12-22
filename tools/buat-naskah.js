@@ -10,8 +10,12 @@ vm.runInContext(fs.readFileSync(path.join(akar, "js/media.js"), "utf8") + "\nthi
 const M = ctx.M;
 let md = "# Naskah Narasi Video Interaktif Ekspedisi\n\n";
 md += "Rekam setiap adegan sebagai satu berkas MP3, lalu simpan dengan nama sesuai kolom **Berkas**.\n";
-md += "Pemutar akan otomatis memakai rekaman suara manusia bila **semua** berkas untuk satu pos tersedia.\n\n";
-md += "Tips merekam: ruangan tenang, jarak mulut ±20 cm dari mikrofon, bicara santai seperti menyapa siswa, beri jeda singkat antarkalimat.\n\n";
+md += "Pemutar otomatis memakai rekaman yang tersedia. Adegan yang belum direkam dibacakan suara peramban, jadi sebaiknya rekam lengkap satu pos agar suaranya seragam.\n\n";
+md += "Tips merekam:\n\n";
+md += "- Perekam suara di ponsel sudah cukup. Pilih ruangan tenang, dengan jarak mulut ±20 cm dari mikrofon.\n";
+md += "- Bicaralah seperti menyapa siswa di kelas, bukan membaca teks. Tersenyum saat menyapa membuat suara lebih hangat.\n";
+md += "- Beri jeda singkat antarkalimat dan jeda sedikit lebih lama setelah pertanyaan.\n";
+md += "- Jika salah ucap, berhenti sejenak, lalu ulangi kalimatnya. Bagian yang salah dapat dipotong.\n\n";
 for (const [pos, v] of Object.entries(M.video)) {
   md += `## ${pos.toUpperCase()} — ${v.judul}\n\n| Adegan | Berkas | Narasi |\n|---|---|---|\n`;
   v.adegan.forEach((a, i) => {
